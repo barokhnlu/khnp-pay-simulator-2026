@@ -34,22 +34,26 @@ describe('법적 방어·보안 중립성 및 투명 고지 검증 (Legal Defens
     ).toBeInTheDocument();
   });
 
-  it('필수 노출 항목 2: 강조 면책 문구 원문, 오류 정정 요청 창구, 분리된 외부 링크가 정확히 표기되어야 한다', () => {
-    render(<DisclaimerFooter />);
+  it('필수 노출 항목 2: 강조 면책 문구 원문, 유튜브 정정 요청 게시글 창구, 깃허브 미노출, 바로 회계 공식 유튜브 링크가 정확히 표기되어야 한다', () => {
+    const { container } = render(<DisclaimerFooter />);
     expect(
       screen.getByText('해당 시뮬레이션 결과는 정확하지 않아 참조용으로만 사용할 수 있음.')
     ).toBeInTheDocument();
 
-    // 항목 6: 오류 정정 요청 창구 (GitHub Issues)
-    const issueLink = screen.getByRole('link', { name: /오류 제보 · 정정 요청/i });
-    expect(issueLink).toBeInTheDocument();
-    expect(issueLink).toHaveAttribute(
+    // 항목 6: 오류 정정 요청 창구 (유튜브 커뮤니티 게시글 연동, GitHub 미노출)
+    const correctionLink = screen.getByRole('link', { name: /오류 제보 · 정정 요청 게시글/i });
+    expect(correctionLink).toBeInTheDocument();
+    expect(correctionLink).toHaveAttribute(
       'href',
-      'https://github.com/barokhnlu/khnp-pay-simulator-2026/issues/new'
+      'https://youtube.com/post/Ugkxuzc8rlNqFrKRkOxep0UZM_wgx6XwapvV?si=fMKSKotLX87dIEva'
     );
+    expect(correctionLink).toHaveAttribute('target', '_blank');
+    expect(correctionLink).toHaveAttribute('rel', 'noopener noreferrer');
 
-    // 항목 7: 외부 참고 링크 분리 유지
-    const youtubeLink = screen.getByRole('link', { name: /바로한수원 공식 유튜브/i });
+    expect((container.textContent || '').toLowerCase()).not.toContain('github');
+
+    // 항목 7: 최하단 중앙 바로 회계 공식 유튜브 링크
+    const youtubeLink = screen.getByRole('link', { name: /바로 회계 공식 유튜브/i });
     expect(youtubeLink).toBeInTheDocument();
     expect(youtubeLink).toHaveAttribute(
       'href',

@@ -50,7 +50,7 @@ npm run build
 
 본 시뮬레이션의 계산식이나 기준 모델에 사실과 다른 부분이 있거나 공식 산출 기준을 제공해 주시면, 확인 즉시 투명하게 수정·반영하겠습니다.
 
-- 정정 요청: [GitHub Issues](https://github.com/barokhnlu/khnp-pay-simulator-2026/issues/new)
+- 정정 요청 게시글: [바로 회계 공식 유튜브 커뮤니티 게시글](https://youtube.com/post/Ugkxuzc8rlNqFrKRkOxep0UZM_wgx6XwapvV?si=fMKSKotLX87dIEva)
 
 ---
 
@@ -58,4 +58,4 @@ npm run build
 
 > **해당 시뮬레이션 결과는 정확하지 않아 참조용으로만 사용할 수 있음.**
 
-- 외부 참고 링크(계산 결과와 별개): [바로한수원 공식 유튜브](https://www.youtube.com/@%EB%B0%94%EB%A1%9C%ED%95%9C%EC%88%98%EC%9B%90)
+- 외부 참고 채널(계산 결과와 별개): [바로 회계 공식 유튜브](https://www.youtube.com/@%EB%B0%94%EB%A1%9C%ED%95%9C%EC%88%98%EC%9B%90)
