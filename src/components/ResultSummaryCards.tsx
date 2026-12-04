@@ -15,7 +15,11 @@ export const ResultSummaryCards: React.FC<ResultSummaryCardsProps> = ({ result }
     tier4Gap3Year,
     tier4Gap3Age,
     finalServiceYears,
+    finalDiscountFactor,
     estimatedSeveranceDiff,
+    nominalTotalPay,
+    nominalTotalCumDiff,
+    nominalSeveranceDiff,
     timeline,
   } = result;
 
@@ -85,6 +89,11 @@ export const ResultSummaryCards: React.FC<ResultSummaryCardsProps> = ({ result }
             <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">
               {formatCurrency(rate100.totalPay)}
             </span>
+            {isDiscounted && (
+              <span className="text-xs text-slate-600 block mt-1 tabular-nums">
+                할인 전 명목 합산: {formatCurrency(nominalTotalPay.rate100)}
+              </span>
+            )}
           </div>
 
           <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
@@ -123,28 +132,44 @@ export const ResultSummaryCards: React.FC<ResultSummaryCardsProps> = ({ result }
             <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">
               {formatCurrency(rate50.totalPay)}
             </span>
+            {isDiscounted && (
+              <span className="text-xs text-slate-600 block mt-1 tabular-nums">
+                할인 전 명목 합산: {formatCurrency(nominalTotalPay.rate50)}
+              </span>
+            )}
           </div>
 
-          <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2 flex-wrap">
-            <span className="text-xs sm:text-sm font-bold text-slate-800">
-              시나리오 간 {isDiscounted ? '할인' : '명목'} 누적 차액 (B − A)
-            </span>
-            <span
-              className={`text-xl sm:text-2xl font-extrabold tabular-nums inline-flex items-center gap-1 px-3 py-1 rounded-xl border ${
-                isNegative
-                  ? 'bg-orange-100/90 text-orange-800 border-orange-300'
-                  : isPositive
-                  ? 'bg-blue-100/80 text-blue-800 border-blue-300'
-                  : 'bg-slate-100 text-slate-700 border-slate-200'
-              }`}
-            >
-              {isNegative ? (
-                <ArrowDownRight className="w-5 h-5 shrink-0" />
-              ) : isPositive ? (
-                <ArrowUpRight className="w-5 h-5 shrink-0" />
-              ) : null}
-              {formatCurrency(rate50.totalCumDiff, { showSign: true })}
-            </span>
+          <div className="pt-3 border-t border-slate-200 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs sm:text-sm font-bold text-slate-800">
+                시나리오 간 {isDiscounted ? '현재가치' : '명목'} 누적 차액 (B − A)
+              </span>
+              <span
+                className={`text-xl sm:text-2xl font-extrabold tabular-nums inline-flex items-center gap-1 px-3 py-1 rounded-xl border ${
+                  isNegative
+                    ? 'bg-orange-100/90 text-orange-800 border-orange-300'
+                    : isPositive
+                    ? 'bg-blue-100/80 text-blue-800 border-blue-300'
+                    : 'bg-slate-100 text-slate-700 border-slate-200'
+                }`}
+              >
+                {isNegative ? (
+                  <ArrowDownRight className="w-5 h-5 shrink-0" />
+                ) : isPositive ? (
+                  <ArrowUpRight className="w-5 h-5 shrink-0" />
+                ) : null}
+                {formatCurrency(rate50.totalCumDiff, { showSign: true })}
+              </span>
+            </div>
+            {isDiscounted && (
+              <div className="flex items-center justify-end gap-1.5 text-xs text-slate-600 tabular-nums">
+                <span>할인 전 명목 누적 차액:</span>
+                <strong className="text-slate-800">
+                  {formatCurrency(nominalTotalCumDiff, { showSign: true })}
+                </strong>
+                <span>(연 {effectiveParams.discountRatePct.toFixed(1)}% 현재가치 환산)</span>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -246,7 +271,9 @@ export const ResultSummaryCards: React.FC<ResultSummaryCardsProps> = ({ result }
               </span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed tabular-nums">
-              최종 연도 월 기준임금 차액({formatCurrency(lastMonthlyDiff, { showSign: true })}) × (17/12) × 추정 근속 {finalServiceYears}년 단순 환산치
+              {isDiscounted
+                ? `최종 연도 명목 월봉 차액(${formatCurrency(lastMonthlyDiff, { showSign: true })}) × (17/12) × 근속 ${finalServiceYears}년 × 할인계수 ${finalDiscountFactor.toFixed(4)} (할인 전 명목 약 ${formatCurrency(nominalSeveranceDiff, { showSign: true })})`
+                : `최종 연도 월 기준임금 차액(${formatCurrency(lastMonthlyDiff, { showSign: true })}) × (17/12) × 추정 근속 ${finalServiceYears}년 단순 환산치`}
             </p>
           </div>
         </div>

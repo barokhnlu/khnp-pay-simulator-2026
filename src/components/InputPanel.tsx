@@ -23,6 +23,7 @@ import {
   UserSimulationInput,
 } from '../types';
 import { NumberStepperInput } from './NumberStepperInput';
+import { DecimalInput } from './DecimalInput';
 import { getSkillGrade, getSkillPay, resolveCustomParams } from '../engine/calculator';
 import { BASE_PAY_TABLE } from '../engine/constants';
 import { DEFAULT_CUSTOM_PARAMS, getUnionProposalFlatAmount } from '../engine/params';
@@ -565,22 +566,17 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                 <label htmlFor={scenarioARateId} className="font-semibold text-slate-700 block">
                   시나리오 A 총 인상률 (정률 100%, %)
                 </label>
-                <input
+                <DecimalInput
                   id={scenarioARateId}
-                  type="number"
-                  step="0.1"
+                  value={effectiveParams.scenarioARatePct}
                   min={0}
                   max={20}
-                  value={effectiveParams.scenarioARatePct}
-                  onChange={(e) => {
-                    const v = parseFloat(e.target.value);
-                    if (!Number.isNaN(v)) {
-                      updateCustomParams({ scenarioARatePct: Math.min(20, Math.max(0, v)) });
-                    }
-                  }}
+                  step={0.1}
+                  ariaLabel="시나리오 A 총 인상률"
+                  onChange={(val) => updateCustomParams({ scenarioARatePct: val })}
                   className="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
-                <span className="text-[11px] text-slate-500 block">기본값: 3.3%</span>
+                <span className="text-[11px] text-slate-600 block">기본값: 3.3%</span>
               </div>
 
               {/* 2) 시나리오 B 정률 인상률(%) */}
@@ -588,22 +584,17 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                 <label htmlFor={scenarioBRateId} className="font-semibold text-slate-700 block">
                   시나리오 B 정률 인상률 (%)
                 </label>
-                <input
+                <DecimalInput
                   id={scenarioBRateId}
-                  type="number"
-                  step="0.1"
+                  value={effectiveParams.scenarioBRatePct}
                   min={0}
                   max={20}
-                  value={effectiveParams.scenarioBRatePct}
-                  onChange={(e) => {
-                    const v = parseFloat(e.target.value);
-                    if (!Number.isNaN(v)) {
-                      updateCustomParams({ scenarioBRatePct: Math.min(20, Math.max(0, v)) });
-                    }
-                  }}
+                  step={0.1}
+                  ariaLabel="시나리오 B 정률 인상률"
+                  onChange={(val) => updateCustomParams({ scenarioBRatePct: val })}
                   className="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
-                <span className="text-[11px] text-slate-500 block">기본값: 1.5%</span>
+                <span className="text-[11px] text-slate-600 block">기본값: 1.5%</span>
               </div>
 
               {/* 3) 2027년 이후 공통 정률(%) */}
@@ -611,22 +602,17 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                 <label htmlFor={futureRateId} className="font-semibold text-slate-700 block">
                   익년(2027년~) 공통 정률 (%, 1회 모드)
                 </label>
-                <input
+                <DecimalInput
                   id={futureRateId}
-                  type="number"
-                  step="0.1"
+                  value={effectiveParams.futureFlatRatePct}
                   min={0}
                   max={15}
-                  value={effectiveParams.futureFlatRatePct}
-                  onChange={(e) => {
-                    const v = parseFloat(e.target.value);
-                    if (!Number.isNaN(v)) {
-                      updateCustomParams({ futureFlatRatePct: Math.min(15, Math.max(0, v)) });
-                    }
-                  }}
+                  step={0.1}
+                  ariaLabel="익년 공통 정률"
+                  onChange={(val) => updateCustomParams({ futureFlatRatePct: val })}
                   className="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
-                <span className="text-[11px] text-slate-500 block">기본값: 3.0%</span>
+                <span className="text-[11px] text-slate-600 block">기본값: 3.0%</span>
               </div>
 
               {/* 4) 시나리오 B 정액 설정 방식 */}
@@ -662,19 +648,15 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                       <span>차등정액 반영 비율 (%)</span>
                       <span className="font-bold text-slate-800 tabular-nums">{effectiveParams.flatScalePct}%</span>
                     </label>
-                    <input
+                    <DecimalInput
                       id={flatScaleId}
-                      type="number"
-                      step="10"
+                      value={effectiveParams.flatScalePct}
                       min={0}
                       max={300}
-                      value={effectiveParams.flatScalePct}
-                      onChange={(e) => {
-                        const v = parseFloat(e.target.value);
-                        if (!Number.isNaN(v)) {
-                          updateCustomParams({ flatScalePct: Math.min(300, Math.max(0, v)) });
-                        }
-                      }}
+                      step={10}
+                      allowDecimals={false}
+                      ariaLabel="차등정액 반영 비율"
+                      onChange={(val) => updateCustomParams({ flatScalePct: val })}
                       className="w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 tabular-nums"
                     />
                   </div>
@@ -683,19 +665,15 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                     <label htmlFor={customFlatId} className="text-[11px] text-slate-600 block">
                       직접 입력 월 정액 (원)
                     </label>
-                    <input
+                    <DecimalInput
                       id={customFlatId}
-                      type="number"
-                      step="5000"
+                      value={effectiveParams.customMonthlyFlat}
                       min={0}
                       max={500000}
-                      value={effectiveParams.customMonthlyFlat}
-                      onChange={(e) => {
-                        const v = parseInt(e.target.value, 10);
-                        if (!Number.isNaN(v)) {
-                          updateCustomParams({ customMonthlyFlat: Math.min(500000, Math.max(0, v)) });
-                        }
-                      }}
+                      step={5000}
+                      allowDecimals={false}
+                      ariaLabel="직접 입력 월 정액"
+                      onChange={(val) => updateCustomParams({ customMonthlyFlat: val })}
                       className="w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 tabular-nums"
                     />
                   </div>
@@ -709,51 +687,77 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                 </label>
                 <input
                   id={customBasePayId}
-                  type="number"
-                  step="10000"
-                  min={0}
-                  max={20000000}
-                  placeholder={`표준표 자동 (${standardBasePay.toLocaleString('ko-KR')}원)`}
+                  type="text"
+                  inputMode="numeric"
+                  placeholder={`추정식 자동 (${standardBasePay.toLocaleString('ko-KR')}원)`}
                   value={effectiveParams.customBasePay ?? ''}
                   onChange={(e) => {
-                    if (e.target.value === '') {
+                    const raw = e.target.value;
+                    if (raw === '') {
                       updateCustomParams({ customBasePay: null });
-                    } else {
-                      const v = parseInt(e.target.value, 10);
-                      if (!Number.isNaN(v) && v >= 0) {
+                    } else if (/^\d+$/.test(raw)) {
+                      const v = parseInt(raw, 10);
+                      if (!Number.isNaN(v)) {
                         updateCustomParams({ customBasePay: Math.min(20000000, v) });
                       }
                     }
                   }}
                   className="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900 tabular-nums placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
-                <span className="text-[11px] text-slate-500 block">
+                <span className="text-[11px] text-slate-600 block">
                   비워두면 {input.step}호봉 추정 기본급({standardBasePay.toLocaleString('ko-KR')}원) 자동 적용
                 </span>
               </div>
 
               {/* 6) 연간 할인율 (현재가치 환산, 선택) */}
-              <div className="space-y-1">
-                <label htmlFor={discountRateId} className="font-semibold text-slate-700 block">
-                  연간 할인율 / 물가상승률 (%, 선택)
-                </label>
-                <input
-                  id={discountRateId}
-                  type="number"
-                  step="0.5"
-                  min={0}
-                  max={15}
-                  value={effectiveParams.discountRatePct}
-                  onChange={(e) => {
-                    const v = parseFloat(e.target.value);
-                    if (!Number.isNaN(v)) {
-                      updateCustomParams({ discountRatePct: Math.min(15, Math.max(0, v)) });
-                    }
-                  }}
-                  className="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <span className="text-[11px] text-slate-500 block">
-                  0% = 명목 금액 합산 · 2~3% 입력 시 현재가치 환산
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-1">
+                  <label htmlFor={discountRateId} className="font-semibold text-slate-700 block">
+                    연간 할인율 / 물가상승률 (%, 선택)
+                  </label>
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${
+                      effectiveParams.discountRatePct > 0
+                        ? 'bg-blue-100 text-blue-800'
+                        : 'bg-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {effectiveParams.discountRatePct > 0
+                      ? `연 ${effectiveParams.discountRatePct.toFixed(1)}% 적용`
+                      : '0% (명목)'}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <DecimalInput
+                    id={discountRateId}
+                    value={effectiveParams.discountRatePct}
+                    min={0}
+                    max={15}
+                    step={0.5}
+                    ariaLabel="연간 할인율 / 물가상승률"
+                    onChange={(val) => updateCustomParams({ discountRatePct: val })}
+                    className="w-20 h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <span className="text-xs font-bold text-slate-600">%</span>
+                  <div className="flex items-center gap-1 ml-auto">
+                    {[0, 2, 2.5, 3].map((presetRate) => (
+                      <button
+                        key={presetRate}
+                        type="button"
+                        onClick={() => updateCustomParams({ discountRatePct: presetRate })}
+                        className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${
+                          effectiveParams.discountRatePct === presetRate
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                        }`}
+                      >
+                        {presetRate === 0 ? '명목' : `${presetRate}%`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <span className="text-[11px] text-slate-600 block leading-snug">
+                  2026년 기준 현재가치 환산: 2년차(2027년)부터 연 복리 할인 적용
                 </span>
               </div>
 

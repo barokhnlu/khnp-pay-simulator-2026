@@ -79,6 +79,7 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({
                 </div>
                 <span className="text-xs font-semibold text-slate-700 tabular-nums">
                   만 {pt.age}세 · {gradeLabel} {pt.skillGrade}등급 · {pt.step}호봉
+                  {discountRatePct > 0 && ` · ×${pt.discountFactor.toFixed(3)}`}
                 </span>
               </div>
 
@@ -171,6 +172,11 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({
                     </div>
                     <div className="text-xs text-slate-600 font-medium tabular-nums mt-0.5">
                       만 {pt.age}세 · {gradeLabel} {pt.skillGrade}등급 · {pt.step}호봉
+                      {discountRatePct > 0 && (
+                        <span className="ml-1.5 text-blue-700 font-semibold">
+                          (할인계수 ×{pt.discountFactor.toFixed(3)})
+                        </span>
+                      )}
                     </div>
                   </td>
 

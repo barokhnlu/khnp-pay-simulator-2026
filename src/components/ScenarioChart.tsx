@@ -67,6 +67,8 @@ export const ScenarioChart: React.FC<ScenarioChartProps> = ({
       grade: pt.grade,
       skillGrade: pt.skillGrade,
       unionFlatAmount: pt.unionFlatAmount,
+      discountFactor: pt.discountFactor,
+      nominalCumDiff: pt.nominalCumDiff,
       annualDiff50: pt.annualDiff.rate50,
       diff100: 0,
       diff50: pt.cumDiff.rate50,
@@ -195,7 +197,16 @@ export const ScenarioChart: React.FC<ScenarioChartProps> = ({
                 width={64}
               />
               <ReferenceLine y={0} stroke="#334155" strokeWidth={1.5} strokeDasharray="4 4" />
-              <Tooltip content={<CustomTooltip activeTab="cumDiff" scenarioARatePct={scenarioARatePct} scenarioBRatePct={scenarioBRatePct} />} />
+              <Tooltip
+                content={
+                  <CustomTooltip
+                    activeTab="cumDiff"
+                    scenarioARatePct={scenarioARatePct}
+                    scenarioBRatePct={scenarioBRatePct}
+                    discountRatePct={discountRatePct}
+                  />
+                }
+              />
               <Line
                 type="monotone"
                 dataKey="diff100"
@@ -241,7 +252,16 @@ export const ScenarioChart: React.FC<ScenarioChartProps> = ({
                 ticks={yScale.ticks}
                 width={64}
               />
-              <Tooltip content={<CustomTooltip activeTab="annualPay" scenarioARatePct={scenarioARatePct} scenarioBRatePct={scenarioBRatePct} />} />
+              <Tooltip
+                content={
+                  <CustomTooltip
+                    activeTab="annualPay"
+                    scenarioARatePct={scenarioARatePct}
+                    scenarioBRatePct={scenarioBRatePct}
+                    discountRatePct={discountRatePct}
+                  />
+                }
+              />
               <Line
                 type="monotone"
                 dataKey="pay100"
@@ -284,6 +304,7 @@ interface CustomTooltipProps {
   activeTab: ChartTab;
   scenarioARatePct: number;
   scenarioBRatePct: number;
+  discountRatePct: number;
 }
 
 const CustomTooltip: React.FC<CustomTooltipProps> = ({
@@ -293,6 +314,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
   activeTab,
   scenarioARatePct,
   scenarioBRatePct,
+  discountRatePct,
 }) => {
   if (!active || !payload || payload.length === 0) {
     return null;
@@ -319,6 +341,13 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
             정률 {scenarioBRatePct.toFixed(1)}% + 월 {(pointData.unionFlatAmount / 10000).toFixed(1)}만 원
           </span>
         </div>
+
+        {discountRatePct > 0 && (
+          <div className="flex items-center justify-between gap-4 text-[11px] text-amber-200 pb-1 border-b border-slate-800 tabular-nums">
+            <span>현재가치 할인계수 (연 {discountRatePct.toFixed(1)}%):</span>
+            <span className="font-bold">× {Number(pointData.discountFactor ?? 1).toFixed(4)}</span>
+          </div>
+        )}
 
         {activeTab === 'cumDiff' ? (
           <>

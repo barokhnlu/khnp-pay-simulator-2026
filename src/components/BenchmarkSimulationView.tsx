@@ -7,6 +7,7 @@ import { BenchmarkMilestoneTable } from './BenchmarkMilestoneTable';
 import { BenchmarkReportText } from './BenchmarkReportText';
 import { PdfExportButton } from './PdfExportButton';
 import { DisclaimerFooter } from './DisclaimerFooter';
+import { DecimalInput } from './DecimalInput';
 import { Users, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { formatCurrency } from '../utils/formatters';
 
@@ -192,33 +193,27 @@ export const BenchmarkSimulationView: React.FC<BenchmarkSimulationViewProps> = (
           </div>
 
           <div className="flex items-center gap-1.5">
-            <input
+            <DecimalInput
               id={discountInputId}
-              type="number"
-              step="0.5"
+              value={discountRatePct}
               min={0}
               max={15}
-              value={discountRatePct}
-              onChange={(e) => {
-                const v = parseFloat(e.target.value);
-                if (!Number.isNaN(v)) {
-                  setDiscountRatePct(Math.min(15, Math.max(0, v)));
-                }
-              }}
-              aria-label="연간 할인율"
+              step={0.5}
+              ariaLabel="연간 할인율"
+              onChange={(val) => setDiscountRatePct(val)}
               className="w-20 h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900 tabular-nums"
             />
             <span className="text-xs font-semibold text-slate-500">%</span>
             <div className="flex items-center gap-1 ml-auto">
-              {[0, 2, 3].map((presetRate) => (
+              {[0, 2, 2.5, 3].map((presetRate) => (
                 <button
                   key={presetRate}
                   type="button"
                   onClick={() => setDiscountRatePct(presetRate)}
                   className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${
                     discountRatePct === presetRate
-                      ? 'bg-slate-800 text-white border-slate-800'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-blue-600 text-white border-blue-600'
+                      : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
                   }`}
                 >
                   {presetRate === 0 ? '명목' : `${presetRate}%`}

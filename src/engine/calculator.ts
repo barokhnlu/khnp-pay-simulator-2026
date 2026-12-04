@@ -247,7 +247,11 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
       initialUnionFlat,
       initialUnionRatePct,
       finalServiceYears,
+      finalDiscountFactor: 1,
       estimatedSeveranceDiff: 0,
+      nominalTotalPay: { rate100: 0, rate50: 0 },
+      nominalTotalCumDiff: 0,
+      nominalSeveranceDiff: 0,
       timeline: [],
       summary: {
         rate100: { id: 'rate100', label: INTERNAL_SCENARIOS.rate100.label, totalPay: 0, totalCumDiff: 0, crossoverStatus: 'always_gain' },
@@ -265,6 +269,9 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
   let cumDiff50 = 0;
   let totalPay100 = 0;
   let totalPay50 = 0;
+  let nominalCumDiff50 = 0;
+  let nominalTotalPay100 = 0;
+  let nominalTotalPay50 = 0;
 
   let tier4Gap3Year: number | undefined;
   let tier4Gap3Age: number | undefined;
@@ -314,7 +321,7 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
     const rawAnnualPay50 = truncMonthly50 * annualMultiplier;
     const rawAnnualDiff50 = (truncMonthly50 - truncMonthly100) * annualMultiplier;
 
-    // 할인율 적용 (0%일 때는 명목 금액 원값 그대로 사용)
+    // 할인율 적용 (2026년 기준 현재가치 환산: 0%일 때는 명목 금액 원값 그대로 사용)
     const discountFactor = discountRate > 0 ? 1 / Math.pow(1 + discountRate, yearOffset) : 1;
     const annualPay100 = discountRate > 0 ? Math.round(rawAnnualPay100 * discountFactor) : rawAnnualPay100;
     const annualPay50 = discountRate > 0 ? Math.round(rawAnnualPay50 * discountFactor) : rawAnnualPay50;
@@ -323,6 +330,9 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
     cumDiff50 += annualDiff50;
     totalPay100 += annualPay100;
     totalPay50 += annualPay50;
+    nominalCumDiff50 += rawAnnualDiff50;
+    nominalTotalPay100 += rawAnnualPay100;
+    nominalTotalPay50 += rawAnnualPay50;
 
     timeline.push({
       year,
@@ -332,6 +342,7 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
       skillGrade,
       baseMonthly2025,
       unionFlatAmount,
+      discountFactor,
       monthlyPay: {
         rate100: truncMonthly100,
         rate50: truncMonthly50,
@@ -346,6 +357,7 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
       cumDiff: {
         rate50: cumDiff50,
       },
+      nominalCumDiff: nominalCumDiff50,
     });
   }
 
@@ -353,7 +365,11 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
   const lastPoint = timeline[timeline.length - 1];
   const lastMonthlyDiff = lastPoint ? lastPoint.monthlyPay.rate50 - lastPoint.monthlyPay.rate100 : 0;
   const finalDiscountFactor = discountRate > 0 ? 1 / Math.pow(1 + discountRate, Math.max(0, totalYears - 1)) : 1;
-  const estimatedSeveranceDiff = Math.round(lastMonthlyDiff * (17 / 12) * finalServiceYears * finalDiscountFactor);
+  const nominalSeveranceDiff = Math.round(lastMonthlyDiff * (17 / 12) * finalServiceYears);
+  const estimatedSeveranceDiff =
+    discountRate > 0
+      ? Math.round(lastMonthlyDiff * (17 / 12) * finalServiceYears * finalDiscountFactor)
+      : nominalSeveranceDiff;
 
   // 부호 전환 시점(Crossover) 및 요약 계산
   const summary: Record<ScenarioId, SimulationResult['summary'][ScenarioId]> = {
@@ -383,7 +399,14 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
     tier4Gap3Year,
     tier4Gap3Age,
     finalServiceYears,
+    finalDiscountFactor,
     estimatedSeveranceDiff,
+    nominalTotalPay: {
+      rate100: nominalTotalPay100,
+      rate50: nominalTotalPay50,
+    },
+    nominalTotalCumDiff: nominalCumDiff50,
+    nominalSeveranceDiff,
     timeline,
     summary,
   };

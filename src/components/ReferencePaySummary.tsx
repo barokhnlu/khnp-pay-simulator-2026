@@ -47,6 +47,11 @@ export const ReferencePaySummary: React.FC<ReferencePaySummaryProps> = ({ result
                 사용자 설정 변수 반영
               </span>
             )}
+            {effectiveParams.discountRatePct > 0 && (
+              <span className="px-2 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/50 text-xs font-bold tabular-nums">
+                연 {effectiveParams.discountRatePct.toFixed(1)}% 현재가치 할인 적용 중
+              </span>
+            )}
           </div>
 
           <div className="flex items-baseline flex-wrap gap-2">
@@ -123,7 +128,9 @@ export const ReferencePaySummary: React.FC<ReferencePaySummaryProps> = ({ result
             {formatCurrency(firstYearDiff, { showSign: true })}
           </span>
           <span className="text-xs text-slate-300 block mt-1">
-            (시나리오 A 대비 시나리오 B 1년차 차액)
+            {effectiveParams.discountRatePct > 0
+              ? `2026년 기준가치(할인계수 1.000 · 2027년부터 연 ${effectiveParams.discountRatePct.toFixed(1)}% 할인)`
+              : '(시나리오 A 대비 시나리오 B 1년차 차액)'}
           </span>
         </div>
       </div>

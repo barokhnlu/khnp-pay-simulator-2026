@@ -57,10 +57,14 @@ export interface YearlySimulationPoint {
   baseMonthly2025: number;
   /** 해당 연도 직급·직능등급에 적용되는 시나리오 B 월 정액 기준액 (단위: 원) */
   unionFlatAmount: number;
+  /** 2026년 기준 현재가치 할인계수 (할인율 0%일 때 1.0) */
+  discountFactor: number;
   monthlyPay: ScenarioPayMap;
   annualPay: ScenarioPayMap;
   annualDiff: ScenarioDiffMap;
   cumDiff: ScenarioDiffMap;
+  /** 할인 적용 전 명목 누적 차액 (할인율 > 0%일 때 명목 대비 비교용) */
+  nominalCumDiff: number;
 }
 
 export type CrossoverStatus = 'always_gain' | 'always_loss' | 'gain_then_loss' | 'loss_then_gain';
@@ -96,7 +100,12 @@ export interface SimulationResult {
   tier4Gap3Age?: number;
   /** 만 58세 시점 근속연수 및 퇴직금 추정 차액 (참고용) */
   finalServiceYears: number;
+  finalDiscountFactor: number;
   estimatedSeveranceDiff: number;
+  /** 할인 적용 전 명목 기준 총 누적 산출액·차액·퇴직금 (비교 참조용) */
+  nominalTotalPay: ScenarioPayMap;
+  nominalTotalCumDiff: number;
+  nominalSeveranceDiff: number;
   timeline: YearlySimulationPoint[];
   summary: Record<ScenarioId, ScenarioSummaryItem>;
 }
