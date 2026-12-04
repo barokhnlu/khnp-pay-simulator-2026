@@ -39,10 +39,10 @@ export const AssumptionsDisclosureBox: React.FC<AssumptionsDisclosureBoxProps> =
             <FileSpreadsheet className="w-4 h-4" />
           </span>
           <div>
-            <h3 className="text-xs sm:text-sm font-bold text-slate-900">
+            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
               [계산 전제 및 유의사항] — 명시된 가정 하의 수학적 연산 안내
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-xs text-slate-600 font-medium mt-0.5">
               아래 전제 조건에 따라 산출된 추정치이며, 조건 변경 시 결과값이 달라집니다.
             </p>
           </div>
@@ -70,39 +70,39 @@ export const AssumptionsDisclosureBox: React.FC<AssumptionsDisclosureBoxProps> =
 
       {isExpanded && (
         <div className="space-y-3 pt-1">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-            <div className="p-3 bg-white rounded-xl border border-slate-200/80 space-y-1">
-              <div className="font-bold text-slate-800">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-1.5">
+              <div className="font-extrabold text-slate-900">
                 1. {activeDiscount > 0 ? `현재가치 환산 적용 (연 ${activeDiscount.toFixed(1)}% 할인)` : '명목 금액 기준 (화폐의 시간가치 미반영)'}
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-700 leading-relaxed">
                 {activeDiscount > 0
                   ? `사용자 설정 할인율(연 ${activeDiscount.toFixed(1)}%)을 적용해 미래 연도 추정액을 현재가치로 할인 합산한 수치입니다. 할인율 0%로 변경 시 단순 명목 금액 합산으로 전환됩니다.`
                   : '물가상승률 및 화폐의 시간가치(할인율)가 반영되지 않은 단순 명목 금액 합산입니다. 현재가치 기준 비교가 필요하면 [고급 설정 / 직접 입력]에서 할인율을 설정할 수 있습니다.'}
               </p>
             </div>
 
-            <div className="p-3 bg-white rounded-xl border border-slate-200/80 space-y-1">
-              <div className="font-bold text-slate-800">
+            <div className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-1.5">
+              <div className="font-extrabold text-slate-900">
                 2. 적용 방식 및 반복 가정 ({simulationMode === 'annual' ? '매년 동일 배분 가정' : '2026년 1회 후 정률 유지 가정'})
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-700 leading-relaxed">
                 {simulationMode === 'annual'
                   ? '선택한 배분 비율(정률/정액)이 종료 시점(만 58세)까지 매년 동일하게 적용된다는 가상 시나리오를 전제합니다. 실제 임금 배분 방식은 매년 노사 합의에 따라 달라집니다.'
                   : `2026년 1회만 비교 배분 방식을 적용하고, 2027년 이후에는 두 시나리오 모두 매년 동일 정률(${futureFlatRate.toFixed(1)}%)이 유지된다는 가상 시나리오를 전제합니다.`}
               </p>
             </div>
 
-            <div className="p-3 bg-white rounded-xl border border-slate-200/80 space-y-1">
-              <div className="font-bold text-slate-800">3. 계산 제외 항목</div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+            <div className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-1.5">
+              <div className="font-extrabold text-slate-900">3. 계산 제외 항목</div>
+              <p className="text-xs text-slate-700 leading-relaxed">
                 개인별 실제 승진·승급 시점 차이(본 모델은 4을 3년·4갑 5년 균일 가정), 각종 변동 수당(직무급·초과근무·가족수당 등), 경영평가 성과급 변동률, 소득세·지방소득세 및 4대 보험료 변화 등은 반영되지 않았습니다.
               </p>
             </div>
 
-            <div className="p-3 bg-white rounded-xl border border-slate-200/80 space-y-1">
-              <div className="font-bold text-slate-800">4. 기초 데이터 (공개 자료 기반 추정 수식 모델)</div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+            <div className="p-3.5 bg-white rounded-xl border border-slate-200 space-y-1.5">
+              <div className="font-extrabold text-slate-900">4. 기초 데이터 (공개 자료 기반 추정 수식 모델)</div>
+              <p className="text-xs text-slate-700 leading-relaxed">
                 기본급·직능급·고정급 초기값은 사내 원본 급여표가 아닌, 공공기관 경영정보 공개시스템(ALIO) 공시 평균 보수 수준을 참고해 구성한 단순 선형 추정 수식(1만 원 단위 근사치, 연 {annualMonths}개월 환산)입니다. 실제 본인 기준 금액은 [고급 설정 / 직접 입력]에서 직접 입력해 비교할 수 있습니다.
               </p>
             </div>

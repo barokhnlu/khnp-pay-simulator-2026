@@ -429,7 +429,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
       </div>
 
       {/* 호봉-직능등급 안내 */}
-      <p className="mt-3 text-[11px] text-slate-500 leading-relaxed bg-slate-50 px-3 py-2 rounded-lg border border-slate-100">
+      <p className="mt-3 text-xs text-slate-700 leading-relaxed bg-slate-50 px-3.5 py-2.5 rounded-lg border border-slate-200/80">
         참고 안내: 본인 기준 직급·직능등급·호봉을 직접 선택하면 해당 조건에서 시뮬레이션이 시작됩니다. (정기승호 매년 1호봉, 모델 기본 승급 주기 4을 3년·4갑 5년 가정)
       </p>
 
@@ -793,10 +793,10 @@ export const InputPanel: React.FC<InputPanelProps> = ({
       </div>
 
       {/* 항목 7: 개인정보 미수집 및 정적 클라이언트 연산 명시 */}
-      <div className="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2 text-[11px] text-slate-600 leading-relaxed">
-        <Lock className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+      <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2 text-xs text-slate-700 leading-relaxed">
+        <Lock className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
         <span>
-          <strong>개인정보 미수집 안내 (클라이언트 사이드 정적 계산기):</strong> 본 페이지는 별도의 DB나 백엔드 서버가 없는 정적 웹페이지(HTML/JS)입니다. 입력하신 입사년도, 생년, 직급, 호봉 등의 정보는 외부 서버로 전송되거나 저장되지 않으며, 오직 현재 브라우저 내에서만 계산 후 삭제됩니다.
+          <strong className="text-slate-900">개인정보 미수집 안내 (클라이언트 사이드 정적 계산기):</strong> 본 페이지는 별도의 DB나 백엔드 서버가 없는 정적 웹페이지(HTML/JS)입니다. 입력하신 입사년도, 생년, 직급, 호봉 등의 정보는 외부 서버로 전송되거나 저장되지 않으며, 오직 현재 브라우저 내에서만 계산 후 삭제됩니다.
         </span>
       </div>
     </section>

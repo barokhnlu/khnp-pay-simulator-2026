@@ -25,10 +25,10 @@ const CustomBenchmarkYearTick: React.FC<{ x?: number; y?: number; payload?: { va
   const year = Number(payload.value);
   return (
     <g transform={`translate(${x},${y})`}>
-      <text x={0} y={0} dy={11} textAnchor="middle" fill="#475569" fontSize={10} fontWeight={600}>
+      <text x={0} y={0} dy={12} textAnchor="middle" fill="#1E293B" fontSize={11} fontWeight={700}>
         {year}
       </text>
-      <text x={0} y={0} dy={23} textAnchor="middle" fill="#2563EB" fontSize={9} fontWeight={600}>
+      <text x={0} y={0} dy={25} textAnchor="middle" fill="#1D4ED8" fontSize={10} fontWeight={700}>
         {formatElapsedYears(year)}
       </text>
     </g>
@@ -120,19 +120,19 @@ export const BenchmarkChart: React.FC<BenchmarkChartProps> = ({ data }) => {
             <XAxis
               dataKey="year"
               tickLine={false}
-              axisLine={{ stroke: '#CBD5E1' }}
+              axisLine={{ stroke: '#94A3B8' }}
               tick={<CustomBenchmarkYearTick />}
-              height={38}
+              height={42}
               interval="preserveStartEnd"
             />
             <YAxis
               tickLine={false}
-              axisLine={{ stroke: '#CBD5E1' }}
-              tick={{ fontSize: 10, fill: '#475569', fontWeight: 600 }}
+              axisLine={{ stroke: '#94A3B8' }}
+              tick={{ fontSize: 11, fill: '#1E293B', fontWeight: 700 }}
               tickFormatter={(val: number) => formatShortCurrency(val)}
               domain={yScale.domain}
               ticks={yScale.ticks}
-              width={56}
+              width={64}
             />
 
             {/* 0원 기준선 (시나리오 A 정률 100%) */}
@@ -180,10 +180,10 @@ export const BenchmarkChart: React.FC<BenchmarkChartProps> = ({ data }) => {
               type="monotone"
               dataKey="manager20"
               name="과장 (20년차)"
-              stroke="#475569"
-              strokeWidth={2.5}
-              dot={{ r: 3, fill: '#475569' }}
-              activeDot={{ r: 6 }}
+              stroke="#C2410C"
+              strokeWidth={2.75}
+              dot={{ r: 3.5, fill: '#C2410C' }}
+              activeDot={{ r: 6.5 }}
               isAnimationActive={false}
             />
           </LineChart>
@@ -240,7 +240,11 @@ const BenchmarkCustomTooltip: React.FC<{ active?: boolean; payload?: any[]; labe
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
                 {item.name}:
               </span>
-              <span className={`font-bold tabular-nums ${isPos ? 'text-sky-300' : 'text-indigo-300'}`}>
+              <span
+                className={`font-extrabold tabular-nums ${
+                  isPos ? 'text-sky-300' : 'text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded'
+                }`}
+              >
                 {formatCurrency(item.value, { showSign: true })}
               </span>
             </div>

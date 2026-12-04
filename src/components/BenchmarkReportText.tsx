@@ -8,9 +8,9 @@ interface BenchmarkReportTextProps {
 }
 
 const getDiffColor = (val: number) => {
-  if (val > 0) return 'text-blue-700';
-  if (val < 0) return 'text-indigo-700';
-  return 'text-slate-600';
+  if (val > 0) return 'text-blue-700 font-extrabold';
+  if (val < 0) return 'text-orange-800 bg-orange-100/80 px-1.5 py-0.5 rounded font-extrabold';
+  return 'text-slate-700 font-bold';
 };
 
 export const BenchmarkReportText: React.FC<BenchmarkReportTextProps> = ({ data }) => {

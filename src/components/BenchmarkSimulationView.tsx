@@ -262,16 +262,16 @@ export const BenchmarkSimulationView: React.FC<BenchmarkSimulationViewProps> = (
               </div>
 
               <div>
-                <span className="text-[11px] text-slate-400 block">추정 월 기준임금 (참고치)</span>
-                <span className="text-base font-extrabold text-slate-900 tabular-nums">
+                <span className="text-xs font-medium text-slate-600 block">추정 월 기준임금 (참고치)</span>
+                <span className="text-lg font-extrabold text-slate-900 tabular-nums">
                   약 {formatCurrency(sum.refAnnual2025 / annualMultiplier)}
                 </span>
-                <span className="text-[10px] text-slate-400 block mt-0.5">
+                <span className="text-xs text-slate-600 block mt-0.5">
                   (추정 기준 연봉 약 {formatCurrency(sum.refAnnual2025)})
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 text-xs text-slate-500 leading-tight">
+              <div className="pt-2.5 border-t border-slate-200 text-xs text-slate-700 leading-relaxed">
                 {prof.description}
               </div>
             </div>

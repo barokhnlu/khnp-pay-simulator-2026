@@ -192,7 +192,7 @@ export const UnionProposalExplainer: React.FC<UnionProposalExplainerProps> = ({ 
                     </div>
                     <span
                       className={`font-extrabold tabular-nums text-sm ${
-                        isBelowRef ? 'text-slate-700' : 'text-blue-700'
+                        isBelowRef ? 'text-orange-700' : 'text-blue-700'
                       }`}
                     >
                       {row.announcedRatePct.toFixed(1)}%
@@ -255,23 +255,23 @@ export const UnionProposalExplainer: React.FC<UnionProposalExplainerProps> = ({ 
                       </td>
                       <td
                         className={`py-2.5 px-3 text-right font-extrabold ${
-                          isBelowAvg ? 'text-slate-700' : 'text-blue-700'
+                          isBelowAvg ? 'text-orange-700' : 'text-blue-700'
                         }`}
                       >
                         {row.announcedRatePct.toFixed(1)}%
                       </td>
-                      <td className="py-2.5 px-3 text-right font-bold text-slate-800 whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-right font-bold text-slate-900 whitespace-nowrap">
                         약 {row.announcedAnnualIncreaseMan}만 원
                       </td>
-                      <td className="py-2.5 px-3 font-sans text-slate-600">
+                      <td className="py-2.5 px-3 font-sans text-slate-700">
                         {isBelowAvg ? (
-                          <span className="text-slate-700">
+                          <span className="text-orange-800 font-semibold">
                             기준선(3.3%) 대비 {diffFromAvg}%p (정액 구간 반영)
                           </span>
                         ) : row.announcedRatePct === 3.3 ? (
-                          <span className="text-slate-700">기준선(3.3%)과 동일 (0.0%p)</span>
+                          <span className="text-slate-800 font-medium">기준선(3.3%)과 동일 (0.0%p)</span>
                         ) : (
-                          <span className="text-blue-700">
+                          <span className="text-blue-700 font-semibold">
                             기준선(3.3%) 대비 +{diffFromAvg}%p (정액 비중 반영)
                           </span>
                         )}

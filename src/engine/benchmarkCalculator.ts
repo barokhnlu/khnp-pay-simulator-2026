@@ -62,7 +62,7 @@ export const BENCHMARK_PROFILES: BenchmarkProfile[] = [
     step: 29,
     entryYear: 2007,
     birthYear: 1979, // 2026년 기준 만 47세 (2037년 만 58세 도달)
-    color: '#475569', // 슬레이트 그레이
+    color: '#C2410C', // 딥 오렌지 (기준선과 명확히 구분되는 고대비 대조색)
   },
 ];
 

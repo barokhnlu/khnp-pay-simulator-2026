@@ -29,10 +29,10 @@ const CustomYearTick: React.FC<{ x?: number; y?: number; payload?: { value: numb
   const year = Number(payload.value);
   return (
     <g transform={`translate(${x},${y})`}>
-      <text x={0} y={0} dy={11} textAnchor="middle" fill="#475569" fontSize={10} fontWeight={600}>
+      <text x={0} y={0} dy={12} textAnchor="middle" fill="#1E293B" fontSize={11} fontWeight={700}>
         {year}
       </text>
-      <text x={0} y={0} dy={23} textAnchor="middle" fill="#2563EB" fontSize={9} fontWeight={600}>
+      <text x={0} y={0} dy={25} textAnchor="middle" fill="#1D4ED8" fontSize={10} fontWeight={700}>
         {formatElapsedYears(year)}
       </text>
     </g>
@@ -180,19 +180,19 @@ export const ScenarioChart: React.FC<ScenarioChartProps> = ({
               <XAxis
                 dataKey="year"
                 tickLine={false}
-                axisLine={{ stroke: '#CBD5E1' }}
+                axisLine={{ stroke: '#94A3B8' }}
                 tick={<CustomYearTick />}
-                height={38}
+                height={42}
                 interval="preserveStartEnd"
               />
               <YAxis
                 tickLine={false}
-                axisLine={{ stroke: '#CBD5E1' }}
-                tick={{ fontSize: 10, fill: '#475569', fontWeight: 600 }}
+                axisLine={{ stroke: '#94A3B8' }}
+                tick={{ fontSize: 11, fill: '#1E293B', fontWeight: 700 }}
                 tickFormatter={(val: number) => formatShortCurrency(val)}
                 domain={yScale.domain}
                 ticks={yScale.ticks}
-                width={56}
+                width={64}
               />
               <ReferenceLine y={0} stroke="#334155" strokeWidth={1.5} strokeDasharray="4 4" />
               <Tooltip content={<CustomTooltip activeTab="cumDiff" scenarioARatePct={scenarioARatePct} scenarioBRatePct={scenarioBRatePct} />} />
@@ -227,19 +227,19 @@ export const ScenarioChart: React.FC<ScenarioChartProps> = ({
               <XAxis
                 dataKey="year"
                 tickLine={false}
-                axisLine={{ stroke: '#CBD5E1' }}
+                axisLine={{ stroke: '#94A3B8' }}
                 tick={<CustomYearTick />}
-                height={38}
+                height={42}
                 interval="preserveStartEnd"
               />
               <YAxis
                 tickLine={false}
-                axisLine={{ stroke: '#CBD5E1' }}
-                tick={{ fontSize: 10, fill: '#475569', fontWeight: 600 }}
+                axisLine={{ stroke: '#94A3B8' }}
+                tick={{ fontSize: 11, fill: '#1E293B', fontWeight: 700 }}
                 tickFormatter={(val: number) => formatShortCurrency(val, { showSign: false })}
                 domain={yScale.domain}
                 ticks={yScale.ticks}
-                width={56}
+                width={64}
               />
               <Tooltip content={<CustomTooltip activeTab="annualPay" scenarioARatePct={scenarioARatePct} scenarioBRatePct={scenarioBRatePct} />} />
               <Line
@@ -327,14 +327,20 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
               <span className="font-semibold text-slate-200">0원 (기준)</span>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-slate-300">당해 연도 차액 (B − A):</span>
-              <span className={`font-bold tabular-nums ${pointData.annualDiff50 >= 0 ? 'text-sky-300' : 'text-indigo-300'}`}>
+              <span className="text-slate-200">당해 연도 차액 (B − A):</span>
+              <span className={`font-extrabold tabular-nums ${pointData.annualDiff50 >= 0 ? 'text-sky-300' : 'text-amber-300'}`}>
                 {formatCurrency(pointData.annualDiff50, { showSign: true })}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-4 pt-1 border-t border-slate-800">
-              <span className="text-teal-300 font-semibold">시나리오 간 누적 차액:</span>
-              <span className={`font-extrabold tabular-nums ${pointData.diff50 >= 0 ? 'text-sky-300' : 'text-indigo-300'}`}>
+            <div className="flex items-center justify-between gap-4 pt-1 border-t border-slate-700">
+              <span className="text-teal-300 font-bold">시나리오 간 누적 차액:</span>
+              <span
+                className={`font-extrabold tabular-nums text-sm ${
+                  pointData.diff50 >= 0
+                    ? 'text-sky-300'
+                    : 'text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded'
+                }`}
+              >
                 {formatCurrency(pointData.diff50, { showSign: true })}
               </span>
             </div>
@@ -342,20 +348,20 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
         ) : (
           <>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-slate-400">시나리오 A (정률 {scenarioARatePct.toFixed(1)}%):</span>
-              <span className="font-bold text-slate-200 tabular-nums">
+              <span className="text-slate-300">시나리오 A (정률 {scenarioARatePct.toFixed(1)}%):</span>
+              <span className="font-bold text-white tabular-nums">
                 {formatCurrency(pointData.pay100)}
               </span>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-teal-300 font-medium">시나리오 B (정률+정액):</span>
-              <span className="font-bold text-slate-200 tabular-nums">
+              <span className="text-teal-300 font-semibold">시나리오 B (정률+정액):</span>
+              <span className="font-bold text-white tabular-nums">
                 {formatCurrency(pointData.pay50)}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-4 pt-1 border-t border-slate-800">
-              <span className="text-slate-300">당해 연도 차액 (B − A):</span>
-              <span className={`font-bold tabular-nums ${pointData.annualDiff50 >= 0 ? 'text-sky-300' : 'text-indigo-300'}`}>
+            <div className="flex items-center justify-between gap-4 pt-1 border-t border-slate-700">
+              <span className="text-slate-200">당해 연도 차액 (B − A):</span>
+              <span className={`font-extrabold tabular-nums ${pointData.annualDiff50 >= 0 ? 'text-sky-300' : 'text-amber-300'}`}>
                 {formatCurrency(pointData.annualDiff50, { showSign: true })}
               </span>
             </div>

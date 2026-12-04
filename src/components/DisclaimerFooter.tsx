@@ -45,13 +45,13 @@ export const DisclaimerFooter: React.FC = () => {
       </div>
 
       {/* 개인정보 미수집 요약 및 외부 참고 링크 분리 */}
-      <div className="pt-3 border-t border-slate-200/80 space-y-2 text-center text-[11px] text-slate-500">
-        <p className="inline-flex items-center justify-center gap-1 text-slate-500">
-          <Lock className="w-3 h-3 text-teal-600 shrink-0" />
+      <div className="pt-3 border-t border-slate-200 space-y-2 text-center text-xs text-slate-600">
+        <p className="inline-flex items-center justify-center gap-1.5 text-slate-700 font-medium">
+          <Lock className="w-3.5 h-3.5 text-teal-700 shrink-0" />
           <span>개인정보 미수집: 별도 서버·DB가 없는 정적 웹페이지로, 입력값은 외부 전송·저장 없이 브라우저 내에서만 계산 후 삭제됩니다.</span>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-600">
           <span>© 2026 khnp-pay-simulator-2026 (비공식 참고용 계산기 · 35:65 가정 기준)</span>
           <span aria-hidden="true">|</span>
           <span className="inline-flex items-center gap-1">
@@ -60,7 +60,7 @@ export const DisclaimerFooter: React.FC = () => {
               href="https://www.youtube.com/@%EB%B0%94%EB%A1%9C%ED%95%9C%EC%88%98%EC%9B%90"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-500 hover:text-slate-800 underline underline-offset-2 inline-flex items-center gap-0.5 transition-colors"
+              className="text-slate-700 font-semibold hover:text-slate-900 underline underline-offset-2 inline-flex items-center gap-0.5 transition-colors"
             >
               <span>바로한수원 공식 유튜브</span>
               <ExternalLink className="w-3 h-3" />
