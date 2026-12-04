@@ -8,7 +8,7 @@ import { BenchmarkReportText } from './BenchmarkReportText';
 import { PdfExportButton } from './PdfExportButton';
 import { DisclaimerFooter } from './DisclaimerFooter';
 import { DecimalInput } from './DecimalInput';
-import { Users, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Users, ShieldCheck, CheckCircle2, SlidersHorizontal, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
 import { formatCurrency } from '../utils/formatters';
 
 interface BenchmarkSimulationViewProps {
@@ -19,6 +19,7 @@ export const BenchmarkSimulationView: React.FC<BenchmarkSimulationViewProps> = (
   const [mode, setMode] = useState<SimulationMode>(initialData.simulationMode || 'once');
   const [payScope, setPayScope] = useState<PayScope>(initialData.payScope || 'base17');
   const [discountRatePct, setDiscountRatePct] = useState<number>(initialData.discountRatePct || 0);
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const discountInputId = useId();
 
   // 선택한 인상 모드, 연간 보수 환산 배수, 할인율에 따라 동적 재연산
@@ -86,141 +87,194 @@ export const BenchmarkSimulationView: React.FC<BenchmarkSimulationViewProps> = (
         </div>
       </section>
 
-      {/* 시뮬레이션 적용 가정, 연간 보수 환산 배수, 할인율 컨트롤 */}
-      <section className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* 적용 가정 선택 */}
-        <div className="flex flex-col justify-between gap-2.5">
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-700">시뮬레이션 적용 가정</span>
-              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-100 text-blue-700">
-                {mode === 'once' ? '2026년 1회 후 정률' : '매년 동일배분 가정'}
-              </span>
+      {/* 시뮬레이션 적용 가정, 연간 보수 환산 배수 및 고급 설정(할인율 기본 숨김) 컨트롤 */}
+      <section className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* 적용 가정 선택 */}
+          <div className="flex flex-col justify-between gap-2.5">
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs font-bold text-slate-700">시뮬레이션 적용 가정</span>
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-100 text-blue-700">
+                  {mode === 'once' ? '2026년 1회 후 정률' : '매년 동일배분 가정'}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600">
+                {mode === 'once'
+                  ? '2026년 1회만 비교 배분을 적용하고, 2027년부터는 동일 정률 3.0%를 유지하는 가상 시나리오입니다.'
+                  : '2026년부터 매년 동일한 배분 비율이 반복 누적된다는 가상 시나리오입니다.'}
+              </p>
             </div>
-            <p className="text-xs text-slate-500">
-              {mode === 'once'
-                ? '2026년 1회만 비교 배분을 적용하고, 2027년부터는 동일 정률 3.0%를 유지하는 가상 시나리오입니다.'
-                : '2026년부터 매년 동일한 배분 비율이 반복 누적된다는 가상 시나리오입니다.'}
-            </p>
+
+            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1">
+              <button
+                type="button"
+                onClick={() => setMode('once')}
+                className={`py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
+                  mode === 'once'
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                }`}
+              >
+                {mode === 'once' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                <span>1회 후 정률</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('annual')}
+                className={`py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
+                  mode === 'annual'
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                }`}
+              >
+                {mode === 'annual' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                <span>매년 반복 가정</span>
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1">
-            <button
-              type="button"
-              onClick={() => setMode('once')}
-              className={`py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
-                mode === 'once'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-              }`}
-            >
-              {mode === 'once' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
-              <span>1회 후 정률</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('annual')}
-              className={`py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
-                mode === 'annual'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-              }`}
-            >
-              {mode === 'annual' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
-              <span>매년 반복 가정</span>
-            </button>
+          {/* 연간 보수 환산 배수 선택 */}
+          <div className="flex flex-col justify-between gap-2.5 lg:border-l lg:border-slate-100 lg:pl-4">
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs font-bold text-slate-700">연간 보수 환산 배수</span>
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-100 text-teal-800">
+                  {payScope === 'base17' ? '기본 17개월' : '경평 포함 19개월'}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600">
+                {payScope === 'base17'
+                  ? '월급 12 + 기본상여 3 + 내부평가급 2 = 연 17개월분 추정 모델입니다.'
+                  : '기본 17개월분 + 경영평가 성과급 2(200% 가정) = 연 19개월분 추정 모델입니다.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1">
+              <button
+                type="button"
+                onClick={() => setPayScope('base17')}
+                className={`py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
+                  payScope === 'base17'
+                    ? 'bg-teal-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                }`}
+              >
+                {payScope === 'base17' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                <span>기본 (17개월)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPayScope('eval19')}
+                className={`py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
+                  payScope === 'eval19'
+                    ? 'bg-teal-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                }`}
+              >
+                {payScope === 'eval19' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                <span>경평포함 (19개월)</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* 연간 보수 환산 배수 선택 */}
-        <div className="flex flex-col justify-between gap-2.5 lg:border-l lg:border-slate-100 lg:pl-4">
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-slate-700">연간 보수 환산 배수</span>
-              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-100 text-teal-800">
-                {payScope === 'base17' ? '기본 17개월' : '경평 포함 19개월'}
-              </span>
-            </div>
-            <p className="text-xs text-slate-500">
-              {payScope === 'base17'
-                ? '월급 12 + 기본상여 3 + 내부평가급 2 = 연 17개월분 추정 모델입니다.'
-                : '기본 17개월분 + 경영평가 성과급 2(200% 가정) = 연 19개월분 추정 모델입니다.'}
+        {/* 고급 설정 / 할인율 직접 입력 (기본 숨김 토글) */}
+        <div className="pt-3 border-t border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setShowAdvanced((prev) => !prev)}
+              aria-expanded={showAdvanced}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs sm:text-sm font-bold transition-colors self-start"
+            >
+              <SlidersHorizontal className="w-4 h-4 text-blue-600" />
+              <span>고급 설정 / 직접 입력 (연간 할인율)</span>
+              {discountRatePct > 0 && (
+                <span className="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold tabular-nums">
+                  연 {discountRatePct.toFixed(1)}% 적용
+                </span>
+              )}
+              {showAdvanced ? (
+                <ChevronUp className="w-4 h-4 text-slate-500" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-slate-500" />
+              )}
+            </button>
+
+            <p className="text-[11px] text-slate-600">
+              물가상승률·할인율 반영이 필요하면 고급 설정을 열어 직접 변경해 보세요.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1">
-            <button
-              type="button"
-              onClick={() => setPayScope('base17')}
-              className={`py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
-                payScope === 'base17'
-                  ? 'bg-teal-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-              }`}
-            >
-              {payScope === 'base17' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
-              <span>기본 (17개월)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPayScope('eval19')}
-              className={`py-2 px-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
-                payScope === 'eval19'
-                  ? 'bg-teal-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-              }`}
-            >
-              {payScope === 'eval19' && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
-              <span>경평포함 (19개월)</span>
-            </button>
-          </div>
-        </div>
+          {showAdvanced && (
+            <div className="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <label htmlFor={discountInputId} className="text-xs sm:text-sm font-bold text-slate-800">
+                      연간 할인율 / 물가상승률 (%, 선택)
+                    </label>
+                    <span
+                      className={`px-2 py-0.5 text-[11px] font-bold rounded-full tabular-nums ${
+                        discountRatePct > 0
+                          ? 'bg-blue-100 text-blue-800'
+                          : 'bg-slate-200 text-slate-700'
+                      }`}
+                    >
+                      {discountRatePct === 0 ? '0% (비적용)' : `연 ${discountRatePct.toFixed(1)}% 적용`}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600">
+                    0%(비적용)는 단순 합산이며, 할인율(예: 2~3%)을 입력하면 2026년 기준 현재가치로 환산합니다.
+                  </p>
+                </div>
 
-        {/* 할인율 (화폐의 시간가치) 직접 설정 */}
-        <div className="flex flex-col justify-between gap-2.5 lg:border-l lg:border-slate-100 lg:pl-4">
-          <div className="space-y-0.5">
-            <div className="flex items-center justify-between gap-1.5">
-              <label htmlFor={discountInputId} className="text-xs font-bold text-slate-700">
-                연간 할인율 (현재가치 환산)
-              </label>
-              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-700 tabular-nums">
-                {discountRatePct === 0 ? '0% (명목 금액)' : `연 ${discountRatePct.toFixed(1)}% 할인`}
-              </span>
-            </div>
-            <p className="text-xs text-slate-500">
-              0%는 명목 합산이며, 물가·할인율(예: 2~3%)을 입력해 현재가치 추정치를 직접 비교할 수 있습니다.
-            </p>
-          </div>
+                {discountRatePct > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setDiscountRatePct(0)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 self-start sm:self-auto shrink-0"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>비적용 복원</span>
+                  </button>
+                )}
+              </div>
 
-          <div className="flex items-center gap-1.5">
-            <DecimalInput
-              id={discountInputId}
-              value={discountRatePct}
-              min={0}
-              max={15}
-              step={0.5}
-              ariaLabel="연간 할인율"
-              onChange={(val) => setDiscountRatePct(val)}
-              className="w-20 h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900 tabular-nums"
-            />
-            <span className="text-xs font-semibold text-slate-500">%</span>
-            <div className="flex items-center gap-1 ml-auto">
-              {[0, 2, 2.5, 3].map((presetRate) => (
-                <button
-                  key={presetRate}
-                  type="button"
-                  onClick={() => setDiscountRatePct(presetRate)}
-                  className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${
-                    discountRatePct === presetRate
-                      ? 'bg-blue-600 text-white border-blue-600'
-                      : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
-                  }`}
-                >
-                  {presetRate === 0 ? '명목' : `${presetRate}%`}
-                </button>
-              ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1.5">
+                  <DecimalInput
+                    id={discountInputId}
+                    value={discountRatePct}
+                    min={0}
+                    max={15}
+                    step={0.5}
+                    ariaLabel="연간 할인율 / 물가상승률"
+                    onChange={(val) => setDiscountRatePct(val)}
+                    className="w-24 h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <span className="text-xs font-bold text-slate-600">%</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {[0, 2, 2.5, 3].map((presetRate) => (
+                    <button
+                      key={presetRate}
+                      type="button"
+                      onClick={() => setDiscountRatePct(presetRate)}
+                      className={`px-2.5 py-2 rounded-lg text-xs font-bold border transition-colors ${
+                        discountRatePct === presetRate
+                          ? 'bg-blue-600 text-white border-blue-600'
+                          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                      }`}
+                    >
+                      {presetRate === 0 ? '비적용' : `${presetRate}%`}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 

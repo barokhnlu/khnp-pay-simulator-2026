@@ -724,7 +724,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                   >
                     {effectiveParams.discountRatePct > 0
                       ? `연 ${effectiveParams.discountRatePct.toFixed(1)}% 적용`
-                      : '0% (명목)'}
+                      : '0% (비적용)'}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -751,7 +751,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                             : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
                         }`}
                       >
-                        {presetRate === 0 ? '명목' : `${presetRate}%`}
+                        {presetRate === 0 ? '비적용' : `${presetRate}%`}
                       </button>
                     ))}
                   </div>

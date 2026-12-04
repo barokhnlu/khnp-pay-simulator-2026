@@ -59,7 +59,7 @@ const TIER_CARDS = [
 ];
 
 export const UnionProposalExplainer: React.FC<UnionProposalExplainerProps> = ({ result }) => {
-  const [showFullTable, setShowFullTable] = useState(true);
+  const [showFullTable, setShowFullTable] = useState(false);
   const { initialGrade, initialSkillGrade, effectiveParams, isCustomized } = result;
 
   return (
