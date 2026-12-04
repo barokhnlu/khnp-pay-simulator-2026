@@ -1,0 +1,6 @@
+@echo off
+chcp 65001 > nul
+title 2026 KHNP Pay Simulator
+cd /d "%~dp0"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\start-local.ps1"
+pause
