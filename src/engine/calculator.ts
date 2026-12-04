@@ -144,6 +144,7 @@ export function resolveCustomParams(custom?: CustomSimulationParams): {
     customMonthlyFlat: custom?.customMonthlyFlat ?? DEFAULT_CUSTOM_PARAMS.customMonthlyFlat,
     futureFlatRatePct: custom?.futureFlatRatePct ?? DEFAULT_CUSTOM_PARAMS.futureFlatRatePct,
     customBasePay: custom?.customBasePay ?? null,
+    customAnnualMonths: custom?.customAnnualMonths ?? null,
     discountRatePct: custom?.discountRatePct ?? DEFAULT_CUSTOM_PARAMS.discountRatePct,
   };
 
@@ -156,6 +157,7 @@ export function resolveCustomParams(custom?: CustomSimulationParams): {
       effectiveParams.customMonthlyFlat !== DEFAULT_CUSTOM_PARAMS.customMonthlyFlat) ||
     effectiveParams.futureFlatRatePct !== DEFAULT_CUSTOM_PARAMS.futureFlatRatePct ||
     (effectiveParams.customBasePay !== null && effectiveParams.customBasePay !== undefined) ||
+    (effectiveParams.customAnnualMonths !== null && effectiveParams.customAnnualMonths !== undefined) ||
     effectiveParams.discountRatePct !== DEFAULT_CUSTOM_PARAMS.discountRatePct;
 
   return { effectiveParams, isCustomized };
@@ -195,7 +197,13 @@ export function runSimulation(input: UserSimulationInput): SimulationResult {
   const startYear = 2026;
   const endYear = input.birthYear + 58;
   const totalYears = endYear - startYear + 1;
-  const annualMultiplier = input.payScope === 'eval19' ? 19 : 17;
+  const baseMultiplier = input.payScope === 'eval19' ? 19 : 17;
+  const annualMultiplier =
+    effectiveParams.customAnnualMonths !== null &&
+    effectiveParams.customAnnualMonths !== undefined &&
+    effectiveParams.customAnnualMonths >= 12
+      ? effectiveParams.customAnnualMonths
+      : baseMultiplier;
   const serviceYears = startYear - input.entryYear + 1;
   const finalServiceYears = Math.max(1, endYear - input.entryYear + 1);
 

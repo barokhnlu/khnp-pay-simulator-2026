@@ -26,7 +26,12 @@ export const AssumptionsDisclosureBox: React.FC<AssumptionsDisclosureBoxProps> =
   const scenarioARate = effectiveParams?.scenarioARatePct ?? 3.3;
   const scenarioBRate = effectiveParams?.scenarioBRatePct ?? 1.5;
   const futureFlatRate = effectiveParams?.futureFlatRatePct ?? 3.0;
-  const annualMonths = payScope === 'eval19' ? 19 : 17;
+  const annualMonths =
+    effectiveParams?.customAnnualMonths && effectiveParams.customAnnualMonths >= 12
+      ? effectiveParams.customAnnualMonths
+      : payScope === 'eval19'
+      ? 19
+      : 17;
 
   return (
     <section
@@ -122,8 +127,8 @@ export const AssumptionsDisclosureBox: React.FC<AssumptionsDisclosureBoxProps> =
 
             {showFormula && (
               <div className="mt-2 p-3 rounded-xl bg-white border border-slate-200 text-[11px] text-slate-600 space-y-1 font-mono leading-relaxed">
-                <div>• 추정 기본급(호봉 s) = 930,000 + s × 93,000 (1만 원 단위 근사 · 직접 입력 시 사용자 값 적용)</div>
-                <div>• 월 기준임금(추정) = 추정 기본급 + 추정 직능급 + 공통 고정급 추정치(100만 원)</div>
+                <div>• 추정 기본급(3구간 분할 선형, 1만 원 근사): 1~8호봉 96만+s×5.5만 / 9~11호봉 166만+(s-9)×7만 / 12~40호봉 207만+(s-12)×9.1만</div>
+                <div>• 월 기준임금(추정) = 추정 기본급 + 추정 직능급(등급 곡선) + 공통 고정급 추정치(103만 원)</div>
                 <div>• 시나리오 A (정률 {scenarioARate.toFixed(1)}%): 월 기준임금 × (1 + {(scenarioARate / 100).toFixed(4)})</div>
                 <div>• 시나리오 B (정률 {scenarioBRate.toFixed(1)}% + 정액): 월 기준임금 × (1 + {(scenarioBRate / 100).toFixed(4)}) + 월 정액</div>
                 <div>• 단수 처리: 월 산출액 10원 미만 절사 → 연간 추정 보수 = 월 산출액 × {annualMonths}개월</div>

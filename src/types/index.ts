@@ -18,8 +18,10 @@ export interface CustomSimulationParams {
   customMonthlyFlat: number;
   /** 1회 적용 모드 시 익년 이후 공통 정률 (%, 기본 3.0) */
   futureFlatRatePct: number;
-  /** 기준 기본급 직접 입력값 (원, null/undefined면 표준 기본급표 적용) */
+  /** 기준 기본급 직접 입력값 (원, null/undefined면 추정 산식 적용) */
   customBasePay?: number | null;
+  /** 연간 환산 개월수 직접 입력값 (null/undefined면 선택된 17 또는 19개월 적용) */
+  customAnnualMonths?: number | null;
   /** 연간 할인율 / 물가상승률 (%, 기본 0 = 명목 금액 기준) */
   discountRatePct: number;
 }

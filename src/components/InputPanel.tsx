@@ -99,6 +99,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
   const customFlatId = useId();
   const futureRateId = useId();
   const customBasePayId = useId();
+  const customAnnualMonthsId = useId();
   const discountRateId = useId();
 
   const [isManualSkillGrade, setIsManualSkillGrade] = useState(false);
@@ -754,6 +755,43 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                 <span className="text-[11px] text-slate-500 block">
                   0% = 명목 금액 합산 · 2~3% 입력 시 현재가치 환산
                 </span>
+              </div>
+
+              {/* 7) 연간 환산 개월수 직접 입력 (실적수당 연동 등 선택) */}
+              <div className="space-y-1 sm:col-span-2 lg:col-span-3 pt-2 border-t border-slate-200/70">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <label htmlFor={customAnnualMonthsId} className="font-semibold text-slate-700 block">
+                      연간 환산 개월수 직접 입력 (개월, 선택 · 상여·실적수당 연동 반영용)
+                    </label>
+                    <span className="text-[11px] text-slate-600 block">
+                      비워두면 상단 선택값({input.payScope === 'eval19' ? '19개월' : '17개월'})이 적용됩니다. 상여·실적수당 연동분을 포함하려면 18~21개월 등으로 직접 조정해 비교해 보세요.
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id={customAnnualMonthsId}
+                      type="number"
+                      step="0.5"
+                      min={12}
+                      max={24}
+                      placeholder={input.payScope === 'eval19' ? '19' : '17'}
+                      value={effectiveParams.customAnnualMonths ?? ''}
+                      onChange={(e) => {
+                        if (e.target.value === '') {
+                          updateCustomParams({ customAnnualMonths: null });
+                        } else {
+                          const v = parseFloat(e.target.value);
+                          if (!Number.isNaN(v) && v >= 12) {
+                            updateCustomParams({ customAnnualMonths: Math.min(24, v) });
+                          }
+                        }
+                      }}
+                      className="w-24 h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 tabular-nums placeholder:text-slate-400"
+                    />
+                    <span className="text-xs font-semibold text-slate-600">개월</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

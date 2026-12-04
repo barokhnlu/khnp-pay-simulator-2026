@@ -54,7 +54,8 @@ export const ReferencePaySummary: React.FC<ReferencePaySummaryProps> = ({ result
               약 {formattedAnnualPay}
             </span>
             <span className="text-xs sm:text-sm text-slate-300 font-medium">
-              (추정 월 기준임금 {formatCurrency(initialBaseMonthly2025)} · {input.payScope === 'eval19' ? '연 19개월 가정' : '연 17개월 가정'})
+              (추정 월 기준임금 {formatCurrency(initialBaseMonthly2025)} · 연{' '}
+              {effectiveParams.customAnnualMonths ?? (input.payScope === 'eval19' ? 19 : 17)}개월 가정)
             </span>
           </div>
         </div>

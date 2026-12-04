@@ -48,6 +48,7 @@ export const DEFAULT_CUSTOM_PARAMS: CustomSimulationParams = {
   customMonthlyFlat: 75000,
   futureFlatRatePct: 3.0,
   customBasePay: null,
+  customAnnualMonths: null,
   discountRatePct: 0,
 };
 

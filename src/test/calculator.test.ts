@@ -38,7 +38,7 @@ describe('공개 자료 기반 선형 추정 모델 및 시뮬레이션 엔진 �
       expect(SKILL_PAY_4GAP[sg] % 10000).toBe(0);
     }
 
-    expect(CONVERSION_PAY_2025).toBe(1_000_000);
+    expect(CONVERSION_PAY_2025).toBe(1_030_000);
     expect(CONVERSION_PAY_2025 % 10000).toBe(0);
   });
 
